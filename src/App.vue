@@ -14,7 +14,7 @@ setInterval(() => {
 </script>
 
 <template>
-  <h1>Hallo from Code</h1>
+  <h1 class="bg-red-500 text-2xl">Hallo from Code</h1>
   <h2>{{ count }}</h2>
 
   <button @click="increment(1)">
