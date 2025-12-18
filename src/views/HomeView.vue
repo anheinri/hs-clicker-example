@@ -1,7 +1,3 @@
-<script lang="ts" setup>
-
-</script>
-
 <template>
   <div class="bg-[#005555] sm:bg-red-300  lg:bg-orange-300  h-screen">
     <div class="relative isolate px-6 pt-14 lg:px-8">
@@ -25,8 +21,3 @@
     </div>
   </div>
 </template>
-
-
-<style scoped>
-
-</style>
