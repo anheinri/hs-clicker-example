@@ -1,15 +1,11 @@
 <script lang="ts" setup>
-import {ref} from "vue"
+import {onMounted, ref} from "vue"
 import ProgressHeader from "@/components/ProgressHeader.vue";
 import EventLog from "@/components/EventLog.vue";
 import Game from "@/components/Game.vue";
-import {Progress} from "@/models/ProgressModels";
+import {useGameDataStore} from "@/stores/game-data.store";
 
-const progress = ref<Progress[]>([
-  {name: "etcs", value: 0, decimalPlaces: 0, label: "ETCs"},
-  {name: "note", value: 1, decimalPlaces: 1, label: "Note"},
-])
-
+const gameDataStore = useGameDataStore()
 const count = ref<number>(0)
 
 
@@ -17,17 +13,16 @@ const increment = (step: number) => {
   count.value += step
 }
 
-setInterval(() => {
-  increment(1)
-  progress.value.find((item) => item.name == "etcs").value += 5
-  progress.value.find((item) => item.name == "note").value += 1
-}, 1000)
+onMounted(() => {
+  gameDataStore.start()
+})
+
 </script>
 
 <template>
-  <div class="p-4">
-    <ProgressHeader :progresses="progress"></ProgressHeader>
-    <EventLog></EventLog>
+  <div class="p-4 flex flex-col gap-2">
+    <ProgressHeader :progresses="gameDataStore.progress"></ProgressHeader>
+    <EventLog :events="gameDataStore.evenLog"></EventLog>
     <Game></Game>
   </div>
 
@@ -39,8 +34,10 @@ setInterval(() => {
   <button @click="increment(1)">
     Klick mich!
   </button>
+
+  <RouterLink to="/">
+    <div class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-8 px-16 rounded-full text-3xl">
+      Jetzt Spielen!
+    </div>
+  </RouterLink>
 </template>
-
-<style scoped>
-
-</style>

@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import {Progress} from "@/models/ProgressModels";
+import {Progress} from "@/models/progress.models";
 
 interface Props {
   progress: Progress

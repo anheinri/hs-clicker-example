@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import ProgressBox from "@/components/ProgressBox.vue";
-import {Progress} from "@/models/ProgressModels";
+import {Progress} from "@/models/progress.models";
 
 interface Props {
   progresses: Progress[]
